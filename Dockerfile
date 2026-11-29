@@ -1,5 +1,5 @@
-# Multi-stage build for Spring Boot application with React frontend
-# Cache-bust: Force rebuild - Fix localhost:8080 in production (v3)
+# Multi-stage build for Spring Boot application with React frontend  
+# Cache-bust: Force rebuild on every deploy - Timestamp: 2026-11-29 20:53:00 UTC
 
 # Stage 1: Build React Frontend
 FROM node:20-alpine AS frontend-builder
