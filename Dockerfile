@@ -8,7 +8,7 @@ COPY frontend/package*.json ./
 RUN npm ci --prefer-offline --no-audit
 COPY frontend .
 # Build for production - this makes Vite use .env.production
-RUN NODE_ENV=production npm run build
+RUN NODE_ENV=production npm run build -- --mode production
 # Result: /app/frontend/dist contains built static assets
 
 # Stage 2: Build Backend (Java/Spring Boot)
