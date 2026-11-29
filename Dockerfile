@@ -1,4 +1,5 @@
 # Multi-stage build for Spring Boot application with React frontend
+# Cache-bust: Force rebuild on every deploy
 
 # Stage 1: Build React Frontend
 FROM node:20-alpine AS frontend-builder
