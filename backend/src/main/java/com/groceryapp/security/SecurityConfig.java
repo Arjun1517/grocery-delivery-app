@@ -58,20 +58,19 @@ public class SecurityConfig {
                 // Public authentication endpoints
                 .requestMatchers("/api/health", "/api/auth/**").permitAll()
                 .requestMatchers("/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                .requestMatchers("/api/webhooks/**").permitAll()  // Allow Razorpay webhooks without authentication
+                .requestMatchers("/api/webhooks/**").permitAll()
                 
-                // Frontend static resources - PUBLIC (served from classpath:/static/)
-                .requestMatchers("/", "/index.html").permitAll()
+                // Frontend index.html and static assets - PUBLIC
+                .requestMatchers("/index.html").permitAll()
                 .requestMatchers("/assets/**").permitAll()
-                .requestMatchers("/*.js", "/*.css", "/*.svg", "/*.png", "/*.jpg", "/*.jpeg", "/*.gif").permitAll()
-                .requestMatchers("/**/*.js", "/**/*.css", "/**/*.svg", "/**/*.png", "/**/*.jpg", "/**/*.jpeg", "/**/*.gif").permitAll()
-                .requestMatchers("/**/*.woff", "/**/*.woff2", "/**/*.ttf", "/**/*.eot").permitAll()  // Web fonts
+                .requestMatchers("/*.js", "/*.css", "/*.svg", "/*.png", "/*.jpg", "/*.jpeg", "/*.gif", "/*.ico").permitAll()
+                .requestMatchers("/**/*.woff", "/**/*.woff2", "/**/*.ttf", "/**/*.eot").permitAll()
                 
-                // Static resources - PUBLIC (allow anyone to view uploaded images)
+                // Static resources - PUBLIC
                 .requestMatchers("/uploads/**").permitAll()
                 .requestMatchers("/images/**").permitAll()
                 
-                // Product browsing - PUBLIC (everyone can view products and categories)
+                // Product browsing - PUBLIC
                 .requestMatchers("/api/products/**", "/api/categories/**").permitAll()
                 
                 // USER (Customer) only endpoints
@@ -91,7 +90,11 @@ public class SecurityConfig {
                 // WebSocket - authenticated
                 .requestMatchers("/ws/**").authenticated()
                 
-                // Default: require authentication
+                // SPA routing: forward all other requests to index.html (SpaController)
+                // This must come AFTER all /api/** routes so API requests aren't caught here
+                .requestMatchers("/", "/**").permitAll()
+                
+                // Default: require authentication (fallback, shouldn't be reached)
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session

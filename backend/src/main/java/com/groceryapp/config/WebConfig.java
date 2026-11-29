@@ -34,12 +34,27 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations("file:/Users/macbook/Desktop/grocery%20delivery%20app/backend/images/")
                 .setCachePeriod(3600);
         
-        // Serve React frontend static files (CSS, JS, images, fonts, etc.)
-        // These are compiled from frontend/dist during Docker build and placed in src/main/resources/static/
+        // Serve React frontend static assets (CSS, JS, images, fonts from /assets folder)
+        // These are compiled from frontend/dist during Docker build and placed in src/main/resources/static/assets/
         registry
-                .addResourceHandler("/**")
+                .addResourceHandler("/assets/**")
+                .addResourceLocations("classpath:/static/assets/")
+                .setCachePeriod(3600);
+        
+        // Serve individual static files (favicon, etc.) from root of static folder
+        registry
+                .addResourceHandler("/*.js", "/*.css", "/*.svg", "/*.png", "/*.jpg", "/*.jpeg", "/*.gif", "/*.ico")
                 .addResourceLocations("classpath:/static/")
                 .setCachePeriod(3600);
+        
+        // Serve fonts
+        registry
+                .addResourceHandler("/**/*.woff", "/**/*.woff2", "/**/*.ttf", "/**/*.eot")
+                .addResourceLocations("classpath:/static/")
+                .setCachePeriod(3600);
+        
+        // Note: index.html is served by SpaController for all unmapped routes
+        // This prevents /** from catching /api/** requests
     }
 }
 
