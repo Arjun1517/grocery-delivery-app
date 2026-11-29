@@ -1,23 +1,17 @@
 import axios from 'axios';
 
 // Determine API base URL based on environment
-// Production: Use relative path /api (same host as frontend)
-// Development: Use http://localhost:8080/api (local backend)
-// Env var: Use VITE_API_BASE_URL if explicitly set
+// Production: Use relative path /api (served from same origin)
+// Development: Use http://localhost:8080/api
 const getApiBaseUrl = () => {
-  // If explicitly set via environment variable, use it
-  if (import.meta.env.VITE_API_BASE_URL) {
-    return import.meta.env.VITE_API_BASE_URL;
+  // Check if running in development (Vite dev server on localhost:5173)
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    return 'http://localhost:8080/api';
   }
   
-  // In production (deployed to Render), use relative /api URL
-  // This resolves to same host as the frontend
-  if (import.meta.env.PROD) {
-    return '/api';
-  }
-  
-  // In development, use localhost backend
-  return 'http://localhost:8080/api';
+  // In production (any other hostname), use relative /api URL
+  // This works on Render, local deployments, etc.
+  return '/api';
 };
 
 const api = axios.create({

@@ -19,15 +19,12 @@ export const WebSocketProvider = ({ children }) => {
 
   // Determine WebSocket base URL
   const getWsBaseUrl = () => {
-    if (import.meta.env.VITE_WS_BASE_URL) {
-      return import.meta.env.VITE_WS_BASE_URL;
+    // Check if running in development (Vite dev server on localhost)
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      return 'http://localhost:8080/ws';
     }
-    // In production, use /ws on same host
-    if (import.meta.env.PROD) {
-      return '/ws';
-    }
-    // In development, use localhost
-    return 'http://localhost:8080/ws';
+    // In production (any other hostname), use /ws on same host
+    return '/ws';
   };
 
   useEffect(() => {
