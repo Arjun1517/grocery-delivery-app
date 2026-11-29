@@ -1,0 +1,21 @@
+name: Deploy to Render
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Trigger Render deployment
+      run: |
+        curl -X POST https://api.render.com/v1/services/grocery-delivery-app/deploys \
+          -H "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
+          -H "Content-Type: application/json" \
+          -d '{"clearCache": "clear"}' \
+          || echo "Note: RENDER_API_KEY not set. Manual redeploy needed in Render dashboard."
