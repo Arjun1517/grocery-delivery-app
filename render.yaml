@@ -4,8 +4,8 @@ services:
     runtime: docker
     plan: free
     
-    # Build configuration
-    dockerfilePath: ./backend/Dockerfile
+    # Build configuration - Use the correct multi-stage Dockerfile at root
+    dockerfilePath: ./Dockerfile
     
     # Environment variables
     envVars:
