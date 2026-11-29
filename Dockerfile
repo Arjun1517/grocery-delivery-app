@@ -1,6 +1,16 @@
-# Multi-stage build for Spring Boot application
-# Stage 1: Build
-FROM maven:3.9.4-eclipse-temurin-17 AS builder
+# Multi-stage build for Spring Boot application with React frontend
+
+# Stage 1: Build React Frontend
+FROM node:20-alpine AS frontend-builder
+WORKDIR /app/frontend
+COPY frontend/package*.json ./
+RUN npm ci --prefer-offline --no-audit
+COPY frontend .
+RUN npm run build
+# Result: /app/frontend/dist contains built static assets
+
+# Stage 2: Build Backend (Java/Spring Boot)
+FROM maven:3.9.4-eclipse-temurin-17 AS backend-builder
 WORKDIR /app
 
 # Copy pom.xml and download dependencies
@@ -13,13 +23,17 @@ COPY backend/src ./src
 # Build the application
 RUN mvn clean package -DskipTests
 
-# Stage 2: Runtime
+# Stage 3: Runtime (combine frontend + backend)
 FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /app
 
-# Copy the built JAR from builder stage
-COPY --from=builder /app/target/*.jar app.jar
+# Copy the built Java JAR from backend builder stage
+COPY --from=backend-builder /app/target/*.jar app.jar
+
+# Copy the built React frontend to Spring's static resources directory
+# Spring will automatically serve these files from classpath:/static/
+COPY --from=frontend-builder /app/frontend/dist ./src/main/resources/static/
 
 # Create a non-root user for security
 RUN addgroup -g 1001 appuser && adduser -u 1001 -G appuser -s /sbin/nologin -D appuser

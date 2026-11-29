@@ -33,6 +33,13 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceHandler("/images/**")
                 .addResourceLocations("file:/Users/macbook/Desktop/grocery%20delivery%20app/backend/images/")
                 .setCachePeriod(3600);
+        
+        // Serve React frontend static files (CSS, JS, images, fonts, etc.)
+        // These are compiled from frontend/dist during Docker build and placed in src/main/resources/static/
+        registry
+                .addResourceHandler("/**")
+                .addResourceLocations("classpath:/static/")
+                .setCachePeriod(3600);
     }
 }
 

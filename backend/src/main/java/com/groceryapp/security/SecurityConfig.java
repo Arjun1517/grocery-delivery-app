@@ -55,12 +55,21 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
-                // Public endpoints
-                .requestMatchers("/api/health", "/api/auth/**", "/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                // Public authentication endpoints
+                .requestMatchers("/api/health", "/api/auth/**").permitAll()
+                .requestMatchers("/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/webhooks/**").permitAll()  // Allow Razorpay webhooks without authentication
+                
+                // Frontend static resources - PUBLIC (served from classpath:/static/)
+                .requestMatchers("/", "/index.html").permitAll()
+                .requestMatchers("/assets/**").permitAll()
+                .requestMatchers("/*.js", "/*.css", "/*.svg", "/*.png", "/*.jpg", "/*.jpeg", "/*.gif").permitAll()
+                .requestMatchers("/**/*.js", "/**/*.css", "/**/*.svg", "/**/*.png", "/**/*.jpg", "/**/*.jpeg", "/**/*.gif").permitAll()
+                .requestMatchers("/**/*.woff", "/**/*.woff2", "/**/*.ttf", "/**/*.eot").permitAll()  // Web fonts
                 
                 // Static resources - PUBLIC (allow anyone to view uploaded images)
                 .requestMatchers("/uploads/**").permitAll()
+                .requestMatchers("/images/**").permitAll()
                 
                 // Product browsing - PUBLIC (everyone can view products and categories)
                 .requestMatchers("/api/products/**", "/api/categories/**").permitAll()
