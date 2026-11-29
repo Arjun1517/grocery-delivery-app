@@ -32,5 +32,9 @@ EXPOSE 8080
 # HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
 #     CMD curl --fail http://localhost:8080/api/health || exit 1
 
+# Set production profile and environment variables
+ENV SPRING_PROFILES_ACTIVE=prod
+ENV SPRING_APPLICATION_JSON='{"spring":{"datasource":{"url":"${DB_URL}","username":"${DB_USERNAME}","password":"${DB_PASSWORD}"}}}'
+
 # Run the application with debug logging
 ENTRYPOINT ["java", "-Xms64m", "-Xmx256m", "-XX:+UseG1GC", "-jar", "app.jar"]
