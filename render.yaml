@@ -1,22 +1,42 @@
 services:
   - type: web
     name: grocery-delivery-backend
-    env: docker
-    rootDir: backend
+    runtime: docker
     plan: free
-    healthCheckPath: /api/health
+    
+    # Build configuration
+    dockerfilePath: ./backend/Dockerfile
+    
+    # Environment variables
     envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      
       - key: SPRING_DATASOURCE_URL
-        fromDatabase:
-          name: grocery-delivery-db
-          property: connectionString
+        value: jdbc:postgresql://ep-divine-forest-be7dyabq-pooler.c-9.us-east-2.aws.neon.tech:5432/neondb?ssl=true&sslmode=require
+      
       - key: SPRING_DATASOURCE_USERNAME
-        sync: false
+        value: neondb_owner
+      
       - key: SPRING_DATASOURCE_PASSWORD
-        sync: false
-      - key: FRONTEND_URL
-        sync: false
+        scope: secret
+        value: npg_VmYDaPQ03qco
+      
       - key: JWT_SECRET
-        generateValue: true
+        scope: secret
+        value: grocery-app-jwt-secret-2026-prod-secure-long-key-change-this-in-production-make-it-at-least-64-characters-long-for-security-purposes-hsD7kL9mN2pQrS
+      
       - key: JWT_EXPIRATION
         value: "86400000"
+      
+      - key: FRONTEND_URL
+        value: http://localhost:5173
+      
+      - key: PORT
+        value: "8080"
+    
+    # Health check
+    healthCheckPath: /api/health
+    
+    # Port configuration
+    openPort: 8080
