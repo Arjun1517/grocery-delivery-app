@@ -110,18 +110,19 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         
-        // Get CORS origins from environment or use defaults
+        // Get CORS origins from environment or use intelligent defaults
         String frontendUrl = System.getenv("FRONTEND_URL");
         if (frontendUrl != null && !frontendUrl.isEmpty()) {
             configuration.setAllowedOrigins(Arrays.asList(frontendUrl.split(",")));
         } else {
-            // Local development defaults
-            configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173", "http://localhost:5174"));
+            // Smart defaults: allow localhost for dev, plus request origin in production
+            configuration.setAllowedOriginPatterns("http://localhost:*", "http://127.0.0.1:*", "https://grocery-delivery-app-*.onrender.com", "https://*.onrender.com");
         }
         
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setAllowCredentials(true);
+        configuration.setMaxAge(3600L);  // Cache preflight for 1 hour
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
