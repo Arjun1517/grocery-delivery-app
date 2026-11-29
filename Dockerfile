@@ -20,20 +20,21 @@ RUN mvn dependency:go-offline -B
 # Copy source code
 COPY backend/src ./src
 
-# Build the application
+# Copy frontend build to backend resources BEFORE building JAR
+# This ensures static files are INSIDE the JAR
+COPY --from=frontend-builder /app/frontend/dist ./src/main/resources/static/
+
+# Build the application - JAR now includes static files
 RUN mvn clean package -DskipTests
 
-# Stage 3: Runtime (combine frontend + backend)
+# Stage 3: Runtime
 FROM eclipse-temurin:17-jre-alpine
 
 WORKDIR /app
 
 # Copy the built Java JAR from backend builder stage
+# The JAR already contains the frontend static files
 COPY --from=backend-builder /app/target/*.jar app.jar
-
-# Copy the built React frontend to Spring's static resources directory
-# Spring will automatically serve these files from classpath:/static/
-COPY --from=frontend-builder /app/frontend/dist ./src/main/resources/static/
 
 # Create a non-root user for security
 RUN addgroup -g 1001 appuser && adduser -u 1001 -G appuser -s /sbin/nologin -D appuser
