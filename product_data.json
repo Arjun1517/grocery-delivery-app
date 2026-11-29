@@ -1,0 +1,731 @@
+[
+  {
+    "name": "Fresh Red Apples",
+    "category": "Fruits & Vegetables",
+    "price": 180,
+    "offerPrice": null,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1560806887-1195cf9663a7?w=600&q=80",
+    "description": "Crisp and sweet red apples (1kg)"
+  },
+  {
+    "name": "Organic Bananas",
+    "category": "Fruits & Vegetables",
+    "price": 60,
+    "offerPrice": 48,
+    "stock": 200,
+    "image": "https://images.unsplash.com/photo-1587859211519-b3d84e6b7ae0?w=600&q=80",
+    "description": "Fresh yellow bananas (1 Dozen)"
+  },
+  {
+    "name": "Carrots Organic",
+    "category": "Fruits & Vegetables",
+    "price": 40,
+    "offerPrice": 32,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1584622614875-e4fc4b1acf4f?w=600&q=80",
+    "description": "Fresh organic carrots (1kg)"
+  },
+  {
+    "name": "Tomatoes Fresh",
+    "category": "Fruits & Vegetables",
+    "price": 45,
+    "offerPrice": 36,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80",
+    "description": "Fresh ripe tomatoes (1kg)"
+  },
+  {
+    "name": "Broccoli Fresh",
+    "category": "Fruits & Vegetables",
+    "price": 50,
+    "offerPrice": 40,
+    "stock": 80,
+    "image": "https://images.unsplash.com/photo-1584868900236-a349d58ee5dd?w=600&q=80",
+    "description": "Fresh green broccoli (500g)"
+  },
+  {
+    "name": "Bell Peppers Mix",
+    "category": "Fruits & Vegetables",
+    "price": 70,
+    "offerPrice": 56,
+    "stock": 100,
+    "image": "https://images.unsplash.com/photo-1599599810623-5b4e9f4e1dbe?w=600&q=80",
+    "description": "Mixed bell peppers (500g)"
+  },
+  {
+    "name": "Spinach Organic",
+    "category": "Fruits & Vegetables",
+    "price": 30,
+    "offerPrice": 24,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1594959505293-55aa8b1e0a0a?w=600&q=80",
+    "description": "Fresh organic spinach (250g)"
+  },
+  {
+    "name": "Onions Red",
+    "category": "Fruits & Vegetables",
+    "price": 25,
+    "offerPrice": 20,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
+    "description": "Red onions fresh (1kg)"
+  },
+  {
+    "name": "Garlic Bulbs",
+    "category": "Fruits & Vegetables",
+    "price": 35,
+    "offerPrice": 28,
+    "stock": 100,
+    "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
+    "description": "Fresh garlic bulbs (250g)"
+  },
+  {
+    "name": "Cucumber Fresh",
+    "category": "Fruits & Vegetables",
+    "price": 20,
+    "offerPrice": 16,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1604080853949-19be91a4b3f7?w=600&q=80",
+    "description": "Fresh green cucumber (500g)"
+  },
+  {
+    "name": "Amul Milk",
+    "category": "Dairy & Eggs",
+    "price": 65,
+    "offerPrice": null,
+    "stock": 250,
+    "image": "https://images.unsplash.com/photo-1587003392-56646214b3b7?w=600&q=80",
+    "description": "Fresh whole milk (1 Liter)"
+  },
+  {
+    "name": "Paneer Fresh",
+    "category": "Dairy & Eggs",
+    "price": 180,
+    "offerPrice": 150,
+    "stock": 80,
+    "image": "https://images.unsplash.com/photo-1628840042765-356cda07f4ee?w=600&q=80",
+    "description": "Fresh cottage cheese paneer (500g)"
+  },
+  {
+    "name": "Butter Premium",
+    "category": "Dairy & Eggs",
+    "price": 220,
+    "offerPrice": 190,
+    "stock": 100,
+    "image": "https://images.unsplash.com/photo-1612528443702-f6741f70a049?w=600&q=80",
+    "description": "Premium butter (200g)"
+  },
+  {
+    "name": "Greek Yogurt",
+    "category": "Dairy & Eggs",
+    "price": 90,
+    "offerPrice": 72,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291840?w=600&q=80",
+    "description": "Creamy Greek yogurt (400g)"
+  },
+  {
+    "name": "Cheese Cheddar",
+    "category": "Dairy & Eggs",
+    "price": 250,
+    "offerPrice": 200,
+    "stock": 60,
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc8ec?w=600&q=80",
+    "description": "Sharp cheddar cheese block (200g)"
+  },
+  {
+    "name": "Eggs Organic",
+    "category": "Dairy & Eggs",
+    "price": 90,
+    "offerPrice": 72,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1569718212316-3a803eadec38?w=600&q=80",
+    "description": "Organic brown eggs (12 pieces)"
+  },
+  {
+    "name": "Cream Fresh",
+    "category": "Dairy & Eggs",
+    "price": 95,
+    "offerPrice": 76,
+    "stock": 90,
+    "image": "https://images.unsplash.com/photo-1536965069819-cd7b6e9c9d6b?w=600&q=80",
+    "description": "Fresh dairy cream (200ml)"
+  },
+  {
+    "name": "Mozzarella Cheese",
+    "category": "Dairy & Eggs",
+    "price": 280,
+    "offerPrice": 224,
+    "stock": 70,
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc8ec?w=600&q=80",
+    "description": "Fresh mozzarella cheese (200g)"
+  },
+  {
+    "name": "Sourdough Bread",
+    "category": "Bakery & Bread",
+    "price": 80,
+    "offerPrice": null,
+    "stock": 50,
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
+    "description": "Artisan sourdough bread loaf"
+  },
+  {
+    "name": "Croissants Pack",
+    "category": "Bakery & Bread",
+    "price": 150,
+    "offerPrice": 120,
+    "stock": 60,
+    "image": "https://images.unsplash.com/photo-1555939594-58d7cb561af1?w=600&q=80",
+    "description": "Butter croissants (4 pieces)"
+  },
+  {
+    "name": "Whole Wheat Bread",
+    "category": "Bakery & Bread",
+    "price": 60,
+    "offerPrice": 48,
+    "stock": 90,
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
+    "description": "Fresh wheat bread loaf (500g)"
+  },
+  {
+    "name": "Bagels Pack",
+    "category": "Bakery & Bread",
+    "price": 140,
+    "offerPrice": 112,
+    "stock": 70,
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80",
+    "description": "Fresh bagels pack (4 pieces)"
+  },
+  {
+    "name": "Cookies Chocolate",
+    "category": "Bakery & Bread",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80",
+    "description": "Chocolate chip cookies (200g)"
+  },
+  {
+    "name": "Muffins Blueberry",
+    "category": "Bakery & Bread",
+    "price": 160,
+    "offerPrice": 128,
+    "stock": 85,
+    "image": "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600&q=80",
+    "description": "Blueberry muffins (4 pieces)"
+  },
+  {
+    "name": "Pasta Penne",
+    "category": "Bakery & Bread",
+    "price": 50,
+    "offerPrice": 40,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1612874472260-00d3d5e3a4be?w=600&q=80",
+    "description": "Penne pasta (500g)"
+  },
+  {
+    "name": "Potato Chips",
+    "category": "Snacks & Beverages",
+    "price": 50,
+    "offerPrice": null,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1599599810694-b5ac4dd94837?w=600&q=80",
+    "description": "Classic salted potato chips (100g)"
+  },
+  {
+    "name": "Orange Juice",
+    "category": "Snacks & Beverages",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 100,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd1ee3fa?w=600&q=80",
+    "description": "Fresh squeezed orange juice (1L)"
+  },
+  {
+    "name": "Coffee Beans",
+    "category": "Snacks & Beverages",
+    "price": 320,
+    "offerPrice": 256,
+    "stock": 80,
+    "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b8d5?w=600&q=80",
+    "description": "Premium coffee beans (250g)"
+  },
+  {
+    "name": "Almonds Roasted",
+    "category": "Snacks & Beverages",
+    "price": 480,
+    "offerPrice": 384,
+    "stock": 90,
+    "image": "https://images.unsplash.com/photo-1585518419758-caf2de4b6f5f?w=600&q=80",
+    "description": "Roasted almond nuts (250g)"
+  },
+  {
+    "name": "Cashews Premium",
+    "category": "Snacks & Beverages",
+    "price": 450,
+    "offerPrice": 360,
+    "stock": 85,
+    "image": "https://images.unsplash.com/photo-1585518419758-caf2de4b6f5f?w=600&q=80",
+    "description": "Premium cashew nuts (250g)"
+  },
+  {
+    "name": "Trail Mix",
+    "category": "Snacks & Beverages",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1585518419758-caf2de4b6f5f?w=600&q=80",
+    "description": "Healthy trail mix (200g)"
+  },
+  {
+    "name": "Black Tea",
+    "category": "Snacks & Beverages",
+    "price": 150,
+    "offerPrice": 120,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1597318972843-fdb4b3faebae?w=600&q=80",
+    "description": "Premium black tea (100g)"
+  },
+  {
+    "name": "Green Tea",
+    "category": "Snacks & Beverages",
+    "price": 160,
+    "offerPrice": 128,
+    "stock": 130,
+    "image": "https://images.unsplash.com/photo-1597318972843-fdb4b3faebae?w=600&q=80",
+    "description": "Premium green tea (100g)"
+  },
+  {
+    "name": "Apple Juice",
+    "category": "Snacks & Beverages",
+    "price": 90,
+    "offerPrice": 72,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd1ee3fa?w=600&q=80",
+    "description": "Fresh apple juice (1L)"
+  },
+  {
+    "name": "Mango Juice",
+    "category": "Snacks & Beverages",
+    "price": 95,
+    "offerPrice": 76,
+    "stock": 115,
+    "image": "https://images.unsplash.com/photo-1600271886742-f049cd1ee3fa?w=600&q=80",
+    "description": "Fresh mango juice (1L)"
+  },
+  {
+    "name": "Aashirvaad Atta",
+    "category": "Grains & Rice",
+    "price": 300,
+    "offerPrice": 240,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Wheat flour atta (5kg)"
+  },
+  {
+    "name": "Basmati Rice",
+    "category": "Grains & Rice",
+    "price": 280,
+    "offerPrice": 224,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Premium basmati rice (2kg)"
+  },
+  {
+    "name": "Brown Rice",
+    "category": "Grains & Rice",
+    "price": 150,
+    "offerPrice": 120,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Organic brown rice (2kg)"
+  },
+  {
+    "name": "Cornflakes",
+    "category": "Grains & Rice",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 130,
+    "image": "https://images.unsplash.com/photo-1534621942715-4b31e57873c7?w=600&q=80",
+    "description": "Breakfast cornflakes (500g)"
+  },
+  {
+    "name": "Oats Organic",
+    "category": "Grains & Rice",
+    "price": 140,
+    "offerPrice": 112,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1573246123716-6b1a20a88646?w=600&q=80",
+    "description": "Organic rolled oats (500g)"
+  },
+  {
+    "name": "Pasta Macaroni",
+    "category": "Grains & Rice",
+    "price": 55,
+    "offerPrice": 44,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1612874472260-00d3d5e3a4be?w=600&q=80",
+    "description": "Macaroni pasta (500g)"
+  },
+  {
+    "name": "Tata Salt",
+    "category": "Cooking Essentials",
+    "price": 20,
+    "offerPrice": 16,
+    "stock": 250,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Iodized table salt (1kg)"
+  },
+  {
+    "name": "Fortune Oil",
+    "category": "Cooking Essentials",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1587049158201-cf5fb3c3140f?w=600&q=80",
+    "description": "Refined cooking oil (5L)"
+  },
+  {
+    "name": "Mustard Oil",
+    "category": "Cooking Essentials",
+    "price": 220,
+    "offerPrice": 176,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1587049158201-cf5fb3c3140f?w=600&q=80",
+    "description": "Cold pressed mustard oil (1L)"
+  },
+  {
+    "name": "Coconut Oil",
+    "category": "Cooking Essentials",
+    "price": 350,
+    "offerPrice": 280,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1587049158201-cf5fb3c3140f?w=600&q=80",
+    "description": "Pure coconut oil (1L)"
+  },
+  {
+    "name": "Vinegar White",
+    "category": "Cooking Essentials",
+    "price": 80,
+    "offerPrice": 64,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "White vinegar (1L)"
+  },
+  {
+    "name": "Soy Sauce",
+    "category": "Cooking Essentials",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Soy sauce premium (500ml)"
+  },
+  {
+    "name": "Turmeric Powder",
+    "category": "Spices & Masalas",
+    "price": 150,
+    "offerPrice": 120,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Turmeric powder (100g)"
+  },
+  {
+    "name": "Chilli Powder",
+    "category": "Spices & Masalas",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 160,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Red chilli powder (100g)"
+  },
+  {
+    "name": "Cumin Seeds",
+    "category": "Spices & Masalas",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Cumin seeds (100g)"
+  },
+  {
+    "name": "Coriander Powder",
+    "category": "Spices & Masalas",
+    "price": 140,
+    "offerPrice": 112,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Coriander powder (100g)"
+  },
+  {
+    "name": "Garam Masala",
+    "category": "Spices & Masalas",
+    "price": 200,
+    "offerPrice": 160,
+    "stock": 130,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Garam masala mix (100g)"
+  },
+  {
+    "name": "Black Pepper",
+    "category": "Spices & Masalas",
+    "price": 220,
+    "offerPrice": 176,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Black pepper powder (100g)"
+  },
+  {
+    "name": "Mustard Seeds",
+    "category": "Spices & Masalas",
+    "price": 160,
+    "offerPrice": 128,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Mustard seeds (100g)"
+  },
+  {
+    "name": "Fenugreek Seeds",
+    "category": "Spices & Masalas",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1596040024215-c8e5dc0da4a4?w=600&q=80",
+    "description": "Fenugreek seeds (100g)"
+  },
+  {
+    "name": "Raisins Premium",
+    "category": "Dry Fruits",
+    "price": 350,
+    "offerPrice": 280,
+    "stock": 100,
+    "image": "https://images.unsplash.com/photo-1599599810521-b90955e930d4?w=600&q=80",
+    "description": "Premium raisins (250g)"
+  },
+  {
+    "name": "Dates Khajoor",
+    "category": "Dry Fruits",
+    "price": 400,
+    "offerPrice": 320,
+    "stock": 90,
+    "image": "https://images.unsplash.com/photo-1599599810521-b90955e930d4?w=600&q=80",
+    "description": "Premium dates (500g)"
+  },
+  {
+    "name": "Walnuts",
+    "category": "Dry Fruits",
+    "price": 520,
+    "offerPrice": 416,
+    "stock": 85,
+    "image": "https://images.unsplash.com/photo-1585518419758-caf2de4b6f5f?w=600&q=80",
+    "description": "Walnuts shelled (250g)"
+  },
+  {
+    "name": "Pistachios",
+    "category": "Dry Fruits",
+    "price": 600,
+    "offerPrice": 480,
+    "stock": 75,
+    "image": "https://images.unsplash.com/photo-1585518419758-caf2de4b6f5f?w=600&q=80",
+    "description": "Salted pistachios (200g)"
+  },
+  {
+    "name": "Apricots Dried",
+    "category": "Dry Fruits",
+    "price": 300,
+    "offerPrice": 240,
+    "stock": 95,
+    "image": "https://images.unsplash.com/photo-1599599810521-b90955e930d4?w=600&q=80",
+    "description": "Dried apricots (250g)"
+  },
+  {
+    "name": "Maggi Noodles",
+    "category": "Breakfast Items",
+    "price": 60,
+    "offerPrice": 48,
+    "stock": 200,
+    "image": "https://images.unsplash.com/photo-1584899810694-c7c76be47a4e?w=600&q=80",
+    "description": "Instant noodles (280g)"
+  },
+  {
+    "name": "Cornflakes Breakfast",
+    "category": "Breakfast Items",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1534621942715-4b31e57873c7?w=600&q=80",
+    "description": "Breakfast cereals (500g)"
+  },
+  {
+    "name": "Honey Pure",
+    "category": "Breakfast Items",
+    "price": 250,
+    "offerPrice": 200,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80",
+    "description": "Pure honey (500ml)"
+  },
+  {
+    "name": "Peanut Butter",
+    "category": "Breakfast Items",
+    "price": 200,
+    "offerPrice": 160,
+    "stock": 110,
+    "image": "https://images.unsplash.com/photo-1599599810521-b90955e930d4?w=600&q=80",
+    "description": "Peanut butter creamy (400g)"
+  },
+  {
+    "name": "Jam Strawberry",
+    "category": "Breakfast Items",
+    "price": 180,
+    "offerPrice": 144,
+    "stock": 130,
+    "image": "https://images.unsplash.com/photo-1599599810521-b90955e930d4?w=600&q=80",
+    "description": "Strawberry jam (500g)"
+  },
+  {
+    "name": "Frozen Peas",
+    "category": "Frozen Foods",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1584868900236-a349d58ee5dd?w=600&q=80",
+    "description": "Frozen green peas (500g)"
+  },
+  {
+    "name": "Frozen Corn",
+    "category": "Frozen Foods",
+    "price": 110,
+    "offerPrice": 88,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1584868900236-a349d58ee5dd?w=600&q=80",
+    "description": "Frozen corn kernels (500g)"
+  },
+  {
+    "name": "Frozen Broccoli",
+    "category": "Frozen Foods",
+    "price": 130,
+    "offerPrice": 104,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1584868900236-a349d58ee5dd?w=600&q=80",
+    "description": "Frozen broccoli (500g)"
+  },
+  {
+    "name": "Soap Bar",
+    "category": "Personal Care",
+    "price": 40,
+    "offerPrice": 32,
+    "stock": 250,
+    "image": "https://images.unsplash.com/photo-1600857062241-98e5dba7214c?w=600&q=80",
+    "description": "Bathing soap bar (100g)"
+  },
+  {
+    "name": "Shampoo",
+    "category": "Personal Care",
+    "price": 150,
+    "offerPrice": 120,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1600857062241-98e5dba7214c?w=600&q=80",
+    "description": "Shampoo hair wash (500ml)"
+  },
+  {
+    "name": "Toothpaste",
+    "category": "Personal Care",
+    "price": 80,
+    "offerPrice": 64,
+    "stock": 200,
+    "image": "https://images.unsplash.com/photo-1600857062241-98e5dba7214c?w=600&q=80",
+    "description": "Toothpaste mint (100g)"
+  },
+  {
+    "name": "Tissue Roll",
+    "category": "Household Essentials",
+    "price": 60,
+    "offerPrice": 48,
+    "stock": 300,
+    "image": "https://images.unsplash.com/photo-1587245123519-1c6de8f1fa0f?w=600&q=80",
+    "description": "Tissue paper roll (3 ply)"
+  },
+  {
+    "name": "Dish Soap",
+    "category": "Household Essentials",
+    "price": 90,
+    "offerPrice": 72,
+    "stock": 220,
+    "image": "https://images.unsplash.com/photo-1587245123519-1c6de8f1fa0f?w=600&q=80",
+    "description": "Dish washing liquid (500ml)"
+  },
+  {
+    "name": "Laundry Detergent",
+    "category": "Household Essentials",
+    "price": 150,
+    "offerPrice": 120,
+    "stock": 180,
+    "image": "https://images.unsplash.com/photo-1587245123519-1c6de8f1fa0f?w=600&q=80",
+    "description": "Laundry detergent powder (1kg)"
+  },
+  {
+    "name": "Floor Cleaner",
+    "category": "Household Essentials",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1587245123519-1c6de8f1fa0f?w=600&q=80",
+    "description": "Floor cleaning liquid (1L)"
+  },
+  {
+    "name": "Garbage Bags",
+    "category": "Household Essentials",
+    "price": 80,
+    "offerPrice": 64,
+    "stock": 250,
+    "image": "https://images.unsplash.com/photo-1587245123519-1c6de8f1fa0f?w=600&q=80",
+    "description": "Garbage bags roll (100 bags)"
+  },
+  {
+    "name": "Pulses Moong",
+    "category": "Pulses & Lentils",
+    "price": 120,
+    "offerPrice": 96,
+    "stock": 160,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Moong dal split (1kg)"
+  },
+  {
+    "name": "Pulses Masoor",
+    "category": "Pulses & Lentils",
+    "price": 110,
+    "offerPrice": 88,
+    "stock": 170,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Masoor dal split (1kg)"
+  },
+  {
+    "name": "Pulses Chana",
+    "category": "Pulses & Lentils",
+    "price": 100,
+    "offerPrice": 80,
+    "stock": 150,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Chana dal split (1kg)"
+  },
+  {
+    "name": "Pulses Rajma",
+    "category": "Pulses & Lentils",
+    "price": 90,
+    "offerPrice": 72,
+    "stock": 140,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Rajma kidney beans (1kg)"
+  },
+  {
+    "name": "Chickpeas Kabuli",
+    "category": "Pulses & Lentils",
+    "price": 130,
+    "offerPrice": 104,
+    "stock": 120,
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80",
+    "description": "Kabuli chickpeas (1kg)"
+  }
+]

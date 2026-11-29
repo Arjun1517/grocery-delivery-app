@@ -1,0 +1,11 @@
+✅ JWT COMPILATION ERROR FIXED!
+
+Run this now to start the backend:
+
+cd "/Users/macbook/Desktop/grocery delivery app/backend"
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+mvn spring-boot:run
+
+Wait for: "✅ Database seeded successfully!"
+
+Then test login at: http://localhost:5174/login

@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Build artifacts
+target/
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Node (if present)
+node_modules/
+npm-debug.log
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+.env
+.env.local
+*.pem
+*.key
+
+# Documentation
+README.md
+docs/
