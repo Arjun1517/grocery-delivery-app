@@ -17,10 +17,23 @@ export const WebSocketProvider = ({ children }) => {
   const [client, setClient] = useState(null);
   const subscriptionsRef = useRef(new Map());
 
+  // Determine WebSocket base URL
+  const getWsBaseUrl = () => {
+    if (import.meta.env.VITE_WS_BASE_URL) {
+      return import.meta.env.VITE_WS_BASE_URL;
+    }
+    // In production, use /ws on same host
+    if (import.meta.env.PROD) {
+      return '/ws';
+    }
+    // In development, use localhost
+    return 'http://localhost:8080/ws';
+  };
+
   useEffect(() => {
     // Create STOMP client with SockJS
     const stompClient = new Client({
-      webSocketFactory: () => new SockJS(import.meta.env.VITE_WS_BASE_URL || 'http://localhost:8080/ws'),
+      webSocketFactory: () => new SockJS(getWsBaseUrl()),
       debug: (str) => {
         console.log('[WebSocket Debug]:', str);
       },
