@@ -1,5 +1,6 @@
 # Multi-stage build for Spring Boot application with React frontend  
-# Cache-bust: Force rebuild on every deploy - Timestamp: 2026-11-29 20:53:00 UTC
+# Cache-bust: Force rebuild - BUILD_TIMESTAMP=2026-11-30T02:50:00Z
+# This ensures Docker layers are not reused from cache
 
 # Stage 1: Build React Frontend
 FROM node:20-alpine AS frontend-builder

@@ -17,6 +17,8 @@ public class HealthController {
         Map<String, String> response = new HashMap<>();
         response.put("status", "UP");
         response.put("message", "Grocery Delivery App is running");
+        response.put("version", "1ed9120-critical-fix");
+        response.put("frontend_api_url_detection", "runtime-hostname-check");
         return ResponseEntity.ok(response);
     }
 }
