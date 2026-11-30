@@ -10,14 +10,14 @@ public class PaymentIntentResponse {
      * Razorpay Key ID (public key) - sent to frontend to initialize Razorpay checkout
      * For COD orders, this will be null
      */
-    private String clientSecret;
+    private String razorpayKeyId;
     
     /**
      * Razorpay Order ID - unique identifier for this payment order
      * Format: order_xxxxxxxxxxxxx
      * For COD orders, this will be null
      */
-    private String paymentIntentId;
+    private String razorpayOrderId;
     
     /**
      * Payment status - created, PENDING, authorized, captured, failed
@@ -25,20 +25,20 @@ public class PaymentIntentResponse {
     private String status;
 
     // Getters and Setters
-    public String getClientSecret() {
-        return clientSecret;
+    public String getRazorpayKeyId() {
+        return razorpayKeyId;
     }
 
-    public void setClientSecret(String clientSecret) {
-        this.clientSecret = clientSecret;
+    public void setRazorpayKeyId(String razorpayKeyId) {
+        this.razorpayKeyId = razorpayKeyId;
     }
 
-    public String getPaymentIntentId() {
-        return paymentIntentId;
+    public String getRazorpayOrderId() {
+        return razorpayOrderId;
     }
 
-    public void setPaymentIntentId(String paymentIntentId) {
-        this.paymentIntentId = paymentIntentId;
+    public void setRazorpayOrderId(String razorpayOrderId) {
+        this.razorpayOrderId = razorpayOrderId;
     }
 
     public String getStatus() {
@@ -53,17 +53,17 @@ public class PaymentIntentResponse {
     public PaymentIntentResponse() {
     }
 
-    public PaymentIntentResponse(String clientSecret, String paymentIntentId, String status) {
-        this.clientSecret = clientSecret;
-        this.paymentIntentId = paymentIntentId;
+    public PaymentIntentResponse(String razorpayKeyId, String razorpayOrderId, String status) {
+        this.razorpayKeyId = razorpayKeyId;
+        this.razorpayOrderId = razorpayOrderId;
         this.status = status;
     }
 
     @Override
     public String toString() {
         return "PaymentIntentResponse{" +
-                "clientSecret='" + (clientSecret != null ? "***" : "null") + '\'' +
-                ", paymentIntentId='" + paymentIntentId + '\'' +
+                "razorpayKeyId='" + (razorpayKeyId != null ? "***" : "null") + '\'' +
+                ", razorpayOrderId='" + razorpayOrderId + '\'' +
                 ", status='" + status + '\'' +
                 '}';
     }

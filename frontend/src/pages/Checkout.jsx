@@ -192,24 +192,25 @@ const Checkout = () => {
       });
 
       console.log('[Razorpay] Payment intent created:', {
-        orderId: paymentIntent.paymentIntentId,
+        razorpayKeyId: paymentIntent.razorpayKeyId ? '***' : 'missing',
+        razorpayOrderId: paymentIntent.razorpayOrderId,
         status: paymentIntent.status
       });
 
       // Validate payment intent response
-      if (!paymentIntent.clientSecret || !paymentIntent.paymentIntentId) {
-        throw new Error('Invalid payment response from server');
+      if (!paymentIntent.razorpayKeyId || !paymentIntent.razorpayOrderId) {
+        throw new Error('Invalid payment response from server: missing Razorpay configuration');
       }
 
       // Step 2: Configure Razorpay checkout options
       const options = {
-        key: paymentIntent.clientSecret, // Razorpay Key ID (public key)
+        key: paymentIntent.razorpayKeyId, // Razorpay Key ID (public key) - from backend
         amount: Math.round(confirmedTotal * 100), // Amount in paise — from backend order total
         currency: 'INR',
         name: 'Fresh Grocery',
         description: `Order #${orderId}`,
         image: '/logo.png', // Optional: Add your logo
-        order_id: paymentIntent.paymentIntentId, // Razorpay order ID
+        order_id: paymentIntent.razorpayOrderId, // Razorpay order ID - from backend
         
         // Success handler - called when payment succeeds
         handler: async function (response) {
