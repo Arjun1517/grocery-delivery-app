@@ -80,9 +80,13 @@ public class PaymentService {
         // Validate Razorpay configuration for online payments
         if (razorpayKeyId == null || razorpayKeyId.trim().isEmpty() || 
             razorpayKeySecret == null || razorpayKeySecret.trim().isEmpty()) {
-            logger.error("Razorpay keys not configured. Key ID present: {}, Secret present: {}", 
+            logger.error("Razorpay payment gateway is not configured. " +
+                        "Key ID present: {}, Secret present: {}, " +
+                        "keyId value: '{}', keySecret length: {}", 
                         razorpayKeyId != null && !razorpayKeyId.isEmpty(),
-                        razorpayKeySecret != null && !razorpayKeySecret.isEmpty());
+                        razorpayKeySecret != null && !razorpayKeySecret.isEmpty(),
+                        razorpayKeyId != null ? razorpayKeyId.substring(0, Math.min(5, razorpayKeyId.length())) + "..." : "null",
+                        razorpayKeySecret != null ? razorpayKeySecret.length() : 0);
             throw new RuntimeException("Razorpay payment gateway is not configured. Please contact support.");
         }
 
