@@ -1,31 +1,39 @@
 package com.groceryapp.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 /**
  * Controller for single-page application (SPA) routing.
  * 
- * Redirects all non-API, non-static routes to index.html so React Router can handle them.
- * This is necessary for client-side routing in React apps.
+ * Serves index.html for all non-API, non-static routes.
+ * This allows React Router to handle client-side routing.
  * 
  * Order of matching:
  * 1. Spring Security filters (allow /api/*, /static/*, etc.)
  * 2. REST controllers (/api/**)
  * 3. Static resource handlers (/assets/**, /*.css, etc.)
- * 4. This controller catches everything else and returns index.html
+ * 4. This controller serves index.html for everything else
  */
 @Controller
 public class SpaController {
 
+    @Autowired
+    private ResourceLoader resourceLoader;
+
     /**
-     * Forward all unmapped requests to index.html
-     * This allows React Router to handle client-side routing
+     * Handle root path and all SPA routes
+     * Returns the actual index.html resource to avoid forwarding loops
      */
-    @RequestMapping(value = {"/", "/**"})
-    public String forward() {
-        // Return "forward:/index.html" to serve index.html without changing the URL
-        // This lets React Router handle the actual routing on the client side
-        return "forward:/index.html";
+    @GetMapping({"/", "/{path:[^\\.]*}", "/{path:[^\\.]*}/{subpath:[^\\.]*}"})
+    @ResponseBody
+    public Resource root() {
+        return resourceLoader.getResource("classpath:/static/index.html");
     }
 }
