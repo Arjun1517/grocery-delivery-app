@@ -497,7 +497,7 @@ const Checkout = () => {
               {step === 2 && (
                 <div className="space-y-8">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-2xl font-bold text-gray-900">💳 Payment Method</h2>
+                    <h2 className="text-2xl font-bold text-gray-900">Payment Method</h2>
                     <button
                       onClick={() => setStep(1)}
                       className="text-green-600 hover:text-green-700 font-semibold transition-colors"
@@ -543,7 +543,7 @@ const Checkout = () => {
                             )}
                           </div>
                           <div>
-                            <div className="font-bold text-gray-900">💵 Cash on Delivery</div>
+                            <div className="font-bold text-gray-900">Cash on Delivery</div>
                             <div className="text-sm text-gray-600">Pay when your order arrives</div>
                           </div>
                         </div>
@@ -568,7 +568,7 @@ const Checkout = () => {
                             )}
                           </div>
                           <div>
-                            <div className="font-bold text-gray-900">💳 Pay Online with Razorpay</div>
+                            <div className="font-bold text-gray-900">Pay Online with Razorpay</div>
                             <div className="text-sm text-gray-600">UPI, Cards, Wallets & More</div>
                           </div>
                         </div>

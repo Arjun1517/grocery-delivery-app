@@ -86,9 +86,9 @@ const Home = () => {
                   className="bg-white text-green-600 font-bold px-8 py-4 rounded-xl hover:bg-gray-50 transition shadow-lg hover:shadow-xl text-lg">
                   Shop Now
                 </Link>
-                <button onClick={() => toast.success('Welcome!')}
-                  className="bg-white/20 border-2 border-white text-white font-bold px-8 py-4 rounded-xl hover:bg-white/30 transition text-lg">
-                  Download App
+                <button disabled
+                  className="bg-white/20 border-2 border-white text-white font-bold px-8 py-4 rounded-xl opacity-50 cursor-not-allowed text-lg">
+                  Coming Soon
                 </button>
               </div>
 

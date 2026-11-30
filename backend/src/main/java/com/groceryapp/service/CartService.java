@@ -10,6 +10,7 @@ import com.groceryapp.repository.CartItemRepository;
 import com.groceryapp.repository.ProductRepository;
 import com.groceryapp.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -49,6 +50,7 @@ public class CartService {
         );
     }
 
+    @Transactional
     public CartResponse addToCart(String email, AddToCartRequest request) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -79,6 +81,7 @@ public class CartService {
         return getCart(email);
     }
 
+    @Transactional
     public CartResponse updateQuantity(String email, Long cartItemId, Integer quantity) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -107,6 +110,7 @@ public class CartService {
         return getCart(email);
     }
 
+    @Transactional
     public CartResponse removeFromCart(String email, Long cartItemId) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -124,6 +128,7 @@ public class CartService {
         return getCart(email);
     }
 
+    @Transactional
     public void clearCart(String email) {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("User not found"));
