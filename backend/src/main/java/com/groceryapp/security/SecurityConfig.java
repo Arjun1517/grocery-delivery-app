@@ -19,6 +19,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -116,7 +117,7 @@ public class SecurityConfig {
             configuration.setAllowedOrigins(Arrays.asList(frontendUrl.split(",")));
         } else {
             // Smart defaults: allow localhost for dev, plus request origin in production
-            configuration.setAllowedOriginPatterns("http://localhost:*", "http://127.0.0.1:*", "https://grocery-delivery-app-*.onrender.com", "https://*.onrender.com");
+            configuration.setAllowedOriginPatterns(List.of("http://localhost:*", "http://127.0.0.1:*", "https://grocery-delivery-app-*.onrender.com", "https://*.onrender.com"));
         }
         
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
