@@ -75,8 +75,9 @@ const ProductDetail = () => {
     try {
       await addToCart(product.id, quantity);
       toast.success(`${product.name} added to cart`);
-    } catch { toast.error('Failed to add to cart'); }
-    finally { setAdding(false); }
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || 'Failed to add to cart');
+    } finally { setAdding(false); }
   };
 
   const handleBuyNow = async () => {
@@ -85,7 +86,10 @@ const ProductDetail = () => {
     try {
       await addToCart(product.id, quantity);
       navigate('/checkout');
-    } catch { toast.error('Failed to add to cart'); setAdding(false); }
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || 'Failed to add to cart');
+      setAdding(false);
+    }
   };
 
   if (loading) {

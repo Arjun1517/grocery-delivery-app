@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import toast from 'react-hot-toast';
 import SellerLayout from '../components/SellerLayout';
-
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
 const SellerProducts = () => {
   const [products, setProducts] = useState([]);
@@ -13,8 +11,7 @@ const SellerProducts = () => {
 
   const fetchProducts = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const r = await axios.get(`${API}/api/seller/products`, { headers: { Authorization: `Bearer ${token}` } });
+      const r = await api.get('/seller/products');
       setProducts(r.data);
     } catch { toast.error('Failed to load products'); }
     finally { setLoading(false); }
@@ -23,8 +20,7 @@ const SellerProducts = () => {
   const handleDelete = async (id) => {
     if (!confirm('Delete this product?')) return;
     try {
-      const token = localStorage.getItem('token');
-      await axios.delete(`${API}/api/seller/products/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+      await api.delete(`/seller/products/${id}`);
       toast.success('Product deleted');
       fetchProducts();
     } catch { toast.error('Failed to delete product'); }

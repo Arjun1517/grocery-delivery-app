@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
 import SellerLayout from '../components/SellerLayout';
 import { Package, TrendingUp, DollarSign, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
 const SellerDashboard = () => {
   const { user } = useAuth();
@@ -23,11 +21,7 @@ const SellerDashboard = () => {
 
   const fetchStats = async () => {
     try {
-      const response = await axios.get(`${API}/api/seller/stats`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem('token')}`
-        }
-      });
+      const response = await api.get('/seller/stats');
       setStats(response.data);
     } catch (error) {
       console.error('Error fetching seller stats:', error);

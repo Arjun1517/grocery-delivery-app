@@ -1,5 +1,12 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { cartAPI } from '../api/cart';
+import { useAuth } from './AuthContext';
+
+const EMPTY_CART = {
+  items: [],
+  subtotal: 0,
+  totalItems: 0
+};
 
 const CartContext = createContext(null);
 
@@ -12,41 +19,42 @@ export const useCart = () => {
 };
 
 export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState({
-    items: [],
-    subtotal: 0,
-    totalItems: 0
-  });
+  const { user, loading: authLoading } = useAuth();
+  const [cart, setCart] = useState(EMPTY_CART);
   const [loading, setLoading] = useState(true);
 
-  // Load cart on mount
-  useEffect(() => {
-    fetchCart();
-  }, []);
+  const fetchCart = useCallback(async () => {
+    if (!user || user.role !== 'USER') {
+      setCart(EMPTY_CART);
+      setLoading(false);
+      return;
+    }
 
-  const fetchCart = async () => {
+    setLoading(true);
     try {
-      console.log('[CartContext] Fetching cart...');
       const data = await cartAPI.getCart();
-      console.log('[CartContext] Cart loaded:', data);
-      setCart(data);
+      setCart(data || EMPTY_CART);
     } catch (err) {
-      // Suppress 403/404 errors gracefully - these are expected when user isn't authenticated yet
-      // or cart is empty. Don't treat them as errors - just initialize an empty cart.
-      if (err.response?.status === 403 || err.response?.status === 404) {
-        console.log('[CartContext] Cart endpoint returned', err.response?.status, '- initializing empty cart (this is normal)');
+      const status = err.response?.status;
+      if (status === 401 || status === 403 || status === 404) {
+        console.log('[CartContext] Cart endpoint returned', status, '- initializing empty cart');
       } else {
         console.warn('[CartContext] Unexpected error fetching cart:', {
-          status: err.response?.status,
+          status,
           message: err.message
         });
       }
-      // Initialize empty cart regardless - user can add items or it will be refreshed after auth
-      setCart({ items: [], subtotal: 0, totalItems: 0 });
+      setCart(EMPTY_CART);
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
+
+  // Reload cart whenever authenticated customer changes; clear on logout or non-USER role
+  useEffect(() => {
+    if (authLoading) return;
+    fetchCart();
+  }, [authLoading, fetchCart]);
 
   const addToCart = async (productId, quantity = 1) => {
     try {
@@ -84,7 +92,7 @@ export const CartProvider = ({ children }) => {
   const clearCart = async () => {
     try {
       await cartAPI.clearCart();
-      setCart({ items: [], subtotal: 0, totalItems: 0 });
+      setCart(EMPTY_CART);
     } catch (err) {
       console.error('[CartContext] Error clearing cart:', err);
     }
@@ -93,6 +101,7 @@ export const CartProvider = ({ children }) => {
   const value = {
     cart,
     loading,
+    refreshCart: fetchCart,
     addToCart,
     updateQuantity,
     removeFromCart,

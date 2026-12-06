@@ -27,11 +27,11 @@ public class WebConfig implements WebMvcConfigurer {
                 .addResourceLocations("file:" + absolutePath + "/")
                 .setCachePeriod(3600);
         
-        // Serve product images from project root
-        String projectImagesPath = Paths.get("/Users/macbook/Desktop/grocery delivery app").toAbsolutePath().toString();
+        // Serve product images from portable local images directory
+        String projectImagesUri = Paths.get("images").toAbsolutePath().toUri().toString();
         registry
                 .addResourceHandler("/images/**")
-                .addResourceLocations("file:/Users/macbook/Desktop/grocery%20delivery%20app/backend/images/")
+                .addResourceLocations(projectImagesUri)
                 .setCachePeriod(3600);
         
         // Serve React frontend static assets (CSS, JS, images, fonts from /assets folder)

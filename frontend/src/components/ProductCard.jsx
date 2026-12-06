@@ -24,7 +24,7 @@ const ProductCard = ({ product }) => {
       await addToCart(product.id, 1);
       toast.success('✓ Added to cart!');
     } catch (err) {
-      toast.error(err.message || 'Failed to add to cart');
+      toast.error(err.response?.data?.message || err.message || 'Failed to add to cart');
     } finally {
       setLoading(false);
     }
@@ -40,7 +40,7 @@ const ProductCard = ({ product }) => {
     try {
       await updateQuantity(cartItem.id, quantity + 1);
     } catch (err) {
-      toast.error('Failed to update quantity');
+      toast.error(err.response?.data?.message || err.message || 'Failed to update quantity');
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,7 @@ const ProductCard = ({ product }) => {
         await updateQuantity(cartItem.id, quantity - 1);
       }
     } catch (err) {
-      toast.error('Failed to update quantity');
+      toast.error(err.response?.data?.message || err.message || 'Failed to update quantity');
     } finally {
       setLoading(false);
     }

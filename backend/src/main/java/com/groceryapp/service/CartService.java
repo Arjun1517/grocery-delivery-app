@@ -9,8 +9,10 @@ import com.groceryapp.model.User;
 import com.groceryapp.repository.CartItemRepository;
 import com.groceryapp.repository.ProductRepository;
 import com.groceryapp.repository.UserRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -31,7 +33,7 @@ public class CartService {
 
     public CartResponse getCart(String email) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
         List<CartItem> cartItems = cartItemRepository.findByUser(user);
 
@@ -52,11 +54,19 @@ public class CartService {
 
     @Transactional
     public CartResponse addToCart(String email, AddToCartRequest request) {
+        if (request.getQuantity() == null || request.getQuantity() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be at least 1");
+        }
+
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
         Product product = productRepository.findById(request.getProductId())
-                .orElseThrow(() -> new RuntimeException("Product not found with id: " + request.getProductId()));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found with id: " + request.getProductId()));
+
+        if (product.getStock() == null || product.getStock() <= 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Product is out of stock");
+        }
 
         // Check if item already exists
         CartItem existingItem = cartItemRepository.findByUserAndProductId(user, request.getProductId()).orElse(null);
@@ -65,11 +75,14 @@ public class CartService {
             // Update quantity
             int newQuantity = existingItem.getQuantity() + request.getQuantity();
             if (newQuantity > product.getStock()) {
-                throw new RuntimeException("Cannot add more than available stock: " + product.getStock());
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot add more than available stock: " + product.getStock());
             }
             existingItem.setQuantity(newQuantity);
             cartItemRepository.save(existingItem);
         } else {
+            if (request.getQuantity() > product.getStock()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot add more than available stock: " + product.getStock());
+            }
             // Create new cart item
             CartItem newItem = new CartItem();
             newItem.setUser(user);
@@ -84,24 +97,24 @@ public class CartService {
     @Transactional
     public CartResponse updateQuantity(String email, Long cartItemId, Integer quantity) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
         CartItem cartItem = cartItemRepository.findById(cartItemId)
-                .orElseThrow(() -> new RuntimeException("Cart item not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found"));
 
         // Verify this cart item belongs to the user
         if (!cartItem.getUser().getId().equals(user.getId())) {
-            throw new RuntimeException("You can only update your own cart items");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only update your own cart items");
         }
 
-        if (quantity <= 0) {
+        if (quantity == null || quantity <= 0) {
             // Remove item if quantity is 0 or less
             cartItemRepository.delete(cartItem);
         } else {
             // Update quantity
             Product product = cartItem.getProduct();
             if (quantity > product.getStock()) {
-                throw new RuntimeException("Cannot update to more than available stock: " + product.getStock());
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot update to more than available stock: " + product.getStock());
             }
             cartItem.setQuantity(quantity);
             cartItemRepository.save(cartItem);
@@ -113,14 +126,14 @@ public class CartService {
     @Transactional
     public CartResponse removeFromCart(String email, Long cartItemId) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
         CartItem cartItem = cartItemRepository.findById(cartItemId)
-                .orElseThrow(() -> new RuntimeException("Cart item not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found"));
 
         // Verify this cart item belongs to the user
         if (!cartItem.getUser().getId().equals(user.getId())) {
-            throw new RuntimeException("You can only remove your own cart items");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You can only remove your own cart items");
         }
 
         cartItemRepository.delete(cartItem);
@@ -131,7 +144,7 @@ public class CartService {
     @Transactional
     public void clearCart(String email) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
         cartItemRepository.deleteByUser(user);
     }
 

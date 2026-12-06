@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import toast from 'react-hot-toast';
 import SellerLayout from '../components/SellerLayout';
-
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
 const STATUS_OPTIONS = ['PLACED', 'PACKED', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED'];
 
@@ -23,8 +21,7 @@ const SellerOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const r = await axios.get(`${API}/api/seller/orders`, { headers: { Authorization: `Bearer ${token}` } });
+      const r = await api.get('/seller/orders');
       setOrders(r.data);
     } catch { toast.error('Failed to load orders'); }
     finally { setLoading(false); }
@@ -32,15 +29,11 @@ const SellerOrders = () => {
 
   const handleStatus = async (orderId, status) => {
     try {
-      const token = localStorage.getItem('token');
-      await axios.put(`${API}/api/seller/orders/${orderId}/status`,
-        { status },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await api.put(`/seller/orders/${orderId}/status`, { status });
       toast.success('Status updated');
       fetchOrders();
     } catch (err) {
-      toast.error(err.response?.data || 'Failed to update status');
+      toast.error(err.response?.data?.message || err.response?.data || 'Failed to update status');
     }
   };
 

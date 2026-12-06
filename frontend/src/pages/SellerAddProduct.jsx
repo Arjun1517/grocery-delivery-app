@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../api/axios';
 import toast from 'react-hot-toast';
 import SellerLayout from '../components/SellerLayout';
-
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
 
 const emptyForm = {
   name: '',
@@ -21,8 +19,7 @@ const SellerAddProduct = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    axios.get(`${API}/api/seller/categories`, { headers: { Authorization: `Bearer ${token}` } })
+    api.get('/seller/categories')
       .then(r => setCategories(r.data))
       .catch(() => toast.error('Could not load categories'));
   }, []);
@@ -43,8 +40,7 @@ const SellerAddProduct = () => {
 
     try {
       setLoading(true);
-      const token = localStorage.getItem('token');
-      await axios.post(`${API}/api/seller/products`, {
+      await api.post('/seller/products', {
         name:        form.name,
         description: form.description,
         price:       parseFloat(form.price),
@@ -53,7 +49,7 @@ const SellerAddProduct = () => {
         images:      imagesCsv,
         imageUrl:    form.images.find(u => u.trim()) || '',   // legacy field = first image
         category:    { id: parseInt(form.categoryId) },
-      }, { headers: { Authorization: `Bearer ${token}` } });
+      });
 
       toast.success('Product added!');
       setForm(emptyForm);

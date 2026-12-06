@@ -4,10 +4,11 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import toast from 'react-hot-toast';
 
 const Cart = () => {
   const { user, logout } = useAuth();
-  const { cart, updateQuantity, removeFromCart, subtotal, totalItems } = useCart();
+  const { cart, loading, updateQuantity, removeFromCart, subtotal, totalItems } = useCart();
   const navigate = useNavigate();
   const [updatingIds, setUpdatingIds] = useState(new Set());
 
@@ -28,6 +29,7 @@ const Cart = () => {
       await updateQuantity(itemId, newQuantity);
     } catch (err) {
       console.error('Failed to update quantity:', err);
+      toast.error(err.response?.data?.message || err.message || 'Failed to update quantity');
     } finally {
       setUpdatingIds(prev => {
         const next = new Set(prev);
@@ -46,6 +48,7 @@ const Cart = () => {
       await removeFromCart(itemId);
     } catch (err) {
       console.error('Failed to remove item:', err);
+      toast.error(err.response?.data?.message || err.message || 'Failed to remove item');
     } finally {
       setUpdatingIds(prev => {
         const next = new Set(prev);
@@ -55,7 +58,7 @@ const Cart = () => {
     }
   };
 
-  if (cart.loading) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
