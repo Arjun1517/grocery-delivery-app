@@ -23,32 +23,32 @@ const api = axios.create({
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
-    if (token) config.headers.Authorization = `Bearer ${token}`;
+    if (token && token !== 'null' && token !== 'undefined') {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
     return config;
   },
   (error) => Promise.reject(error)
 );
 
-// Global error handling — only redirect on 401 for non-auth endpoints
+// Global error handling — clear expired/invalid sessions on 401
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     const status = error.response?.status;
     const url = error.config?.url || '';
 
-    // Don't redirect on 401 from cart (called on mount before auth resolves)
-    // Don't redirect if already on a login page
     const isLoginPage = window.location.pathname.includes('/login');
-    const isCartEndpoint = url.includes('/cart');
     const isAuthEndpoint = url.includes('/auth');
 
-    if (status === 401 && !isLoginPage && !isCartEndpoint && !isAuthEndpoint) {
+    if (status === 401 && !isLoginPage && !isAuthEndpoint) {
       const userStr = localStorage.getItem('user');
       let role = 'USER';
       try { role = JSON.parse(userStr)?.role || 'USER'; } catch {}
 
       localStorage.removeItem('token');
       localStorage.removeItem('user');
+      window.dispatchEvent(new Event('auth:unauthorized'));
 
       window.location.href = role === 'SELLER' ? '/seller/login' : '/login';
     }

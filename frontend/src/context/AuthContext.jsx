@@ -20,15 +20,21 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // On mount, check if user is already logged in (token in localStorage)
+  // On mount, check if user and a valid non-expired JWT exist in localStorage
   useEffect(() => {
     try {
       const currentUser = authAPI.getCurrentUser();
-      // Validate the stored user has required fields and a valid role
-      if (currentUser && currentUser.email && (currentUser.role === 'USER' || currentUser.role === 'SELLER')) {
+      const hasValidToken = authAPI.isTokenValid();
+      // Validate the stored user has required fields, a valid role, and an active JWT
+      if (
+        hasValidToken &&
+        currentUser &&
+        currentUser.email &&
+        (currentUser.role === 'USER' || currentUser.role === 'SELLER')
+      ) {
         setUser(currentUser);
       } else {
-        // Stale/invalid data — wipe it cleanly
+        // Stale/expired/invalid session — wipe it cleanly
         authAPI.logout();
       }
     } catch (e) {
@@ -36,6 +42,15 @@ export const AuthProvider = ({ children }) => {
       authAPI.logout();
     }
     setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      authAPI.logout();
+      setUser(null);
+    };
+    window.addEventListener('auth:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized);
   }, []);
 
   const login = async (credentials) => {
