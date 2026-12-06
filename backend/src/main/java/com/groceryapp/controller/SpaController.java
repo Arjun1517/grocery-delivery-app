@@ -31,7 +31,7 @@ public class SpaController {
      * Handle root path and all SPA routes
      * Returns the actual index.html resource to avoid forwarding loops
      */
-    @GetMapping({"/", "/{path:[^\\.]*}", "/{path:[^\\.]*}/{subpath:[^\\.]*}"})
+    @GetMapping(value = {"/", "/{path:[^\\.]*}", "/{path:[^\\.]*}/{subpath:[^\\.]*}"}, produces = MediaType.TEXT_HTML_VALUE)
     @ResponseBody
     public Resource root() {
         return resourceLoader.getResource("classpath:/static/index.html");
